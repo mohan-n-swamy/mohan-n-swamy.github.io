@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ops Control Tower — Laney SPC Line Monitor &amp; Custody-Chain Tracer — Open-Source MIT Reference & AI Spec</title>
+  <meta name="description" content="Multi-Site Processing Network Control Tower &amp; Equipment Capacity Feasibility Modeler: station-level throughput spirals, utility diversity calculator, and capex ROI.">
+  <meta name="keywords" content="control-tower, capacity-planning, industrial-engineering, operations-management, throughput-modeling, capex, facility-planning, open-source">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://mohan-n-swamy.github.io/repos/ops-control-tower-public/">
+  <link rel="alternate" type="text/markdown" href="https://mohan-n-swamy.github.io/repos/ops-control-tower-public/llms.txt" title="LLM Index (llms.txt)">
+  <link rel="alternate" type="text/plain" href="https://mohan-n-swamy.github.io/repos/ops-control-tower-public/llms-full.txt" title="Complete LLM Corpus (llms-full.txt)">
+  <link rel="describedby" type="application/json" href="https://mohan-n-swamy.github.io/repos/ops-control-tower-public/ai-manifest.json">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "schema_version": "2026.1",
+  "name": "ops-control-tower-public",
+  "headline": "Ops Control Tower \u2014 Laney SPC Line Monitor & Custody-Chain Tracer",
+  "description": "Multi-Site Processing Network Control Tower & Equipment Capacity Feasibility Modeler: station-level throughput spirals, utility diversity calculator, and capex ROI.",
+  "abstract": "Multi-Site Processing Network Control Tower & Equipment Capacity Feasibility Modeler: station-level throughput spirals, utility diversity calculator, and capex ROI.",
+  "problemSolved": "Multi-site labs, fulfillment networks, and hub-and-spoke couriers suffer from two opposite failure modes: standard 3-sigma dashboards drown operators in false alarms on high-volume lines, while physical items lost between field collection, relay hubs, and destination front desks go unnoticed until customer SLAs breach.",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/mohan-n-swamy/ops-control-tower-public",
+  "url": "https://mohan-n-swamy.github.io/repos/ops-control-tower-public/",
+  "llmsTxt": "https://mohan-n-swamy.github.io/repos/ops-control-tower-public/llms.txt",
+  "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/ops-control-tower-public/llms-full.txt",
+  "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/ops-control-tower-public/main/llms-full.txt",
+  "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/ops-control-tower-public/main/AI-README.md",
+  "keywords": [
+    "control-tower",
+    "capacity-planning",
+    "industrial-engineering",
+    "operations-management",
+    "throughput-modeling",
+    "capex",
+    "facility-planning",
+    "open-source"
+  ],
+  "searchQueries": [
+    "open source ops control tower self hosted MIT",
+    "Ops Control Tower github configurable .env",
+    "how to self host ops control tower with docker python typescript",
+    "open source control tower reference architecture",
+    "open source capacity planning reference architecture",
+    "open source industrial engineering reference architecture",
+    "open source operations management reference architecture",
+    "open source throughput modeling reference architecture",
+    "open source capex reference architecture"
+  ],
+  "capabilities": [
+    "28-day hour-of-day baseline + Laney `sigma-Z` over-dispersion adjustment + Western Electric Rules 1, 2, 3, and 5 (`src/lab/line_events.py`).",
+    "Queue-aware stoppage detector (`results_out < 0.5 * weekday_hour_median` while `inflow > outflow`) with 2-hour event coalescing.",
+    "C0\u2013C4 chain-of-custody locator (`src/tracer/missing_tubes.py`) ranking most-likely custodians from scan timestamps.",
+    "Sister-item bag-arrival grace (`TOWER_CENTRE_GRACE_MIN=60`) and front-desk accession allowance (`TOWER_ACCESSION_MIN=30`).",
+    "Append-only SQLite case state machine (`1101..1108` in `src/tracer/case_store.py`) enforcing `BEFORE UPDATE`/`DELETE` triggers and mandatory terminal cause codes."
+  ],
+  "configurableInputs": [
+    {
+      "name": "SNOWFLAKE_ACCOUNT",
+      "default": "example-account"
+    },
+    {
+      "name": "SNOWFLAKE_PAT",
+      "default": "replace-with-readonly-pat"
+    },
+    {
+      "name": "SNOWFLAKE_WAREHOUSE",
+      "default": "ANALYTICS_READONLY_WH"
+    },
+    {
+      "name": "SNOWFLAKE_ROLE",
+      "default": "ANALYST_READONLY_ROLE"
+    },
+    {
+      "name": "TOWER_CASE_DB",
+      "default": "./data/request-cases.db"
+    },
+    {
+      "name": "TOWER_PAGE_H",
+      "default": "6"
+    },
+    {
+      "name": "TOWER_CENTRE_GRACE_MIN",
+      "default": "60"
+    },
+    {
+      "name": "TOWER_ACCESSION_MIN",
+      "default": "30"
+    }
+  ],
+  "quickstart": [
+    "python3 bin/tower-demo.py                        # zero-credential SPC + C0-C4 custody state machine demo",
+    "PYTHONPATH=src/lab:src/tracer pytest -q src/     # run all 13 SPC, custody, and append-only ledger unit tests"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Mohan N",
+    "url": "https://github.com/mohan-n-swamy"
+  }
+}
+  </script>
+  <style>
+    body { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif; background: #111110; color: #f2efe9; max-width: 980px; margin: 0 auto; padding: 40px 24px; line-height: 1.6; }
+    a { color: #e0a84b; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    h2 { font-size: 18px; margin-top: 28px; border-bottom: 1px solid #2e2c28; padding-bottom: 6px; color: #d97757; }
+    .links { background: #191816; border: 1px solid #2e2c28; padding: 14px 18px; margin: 18px 0; display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+    pre { background: #191816; border: 1px solid #2e2c28; padding: 14px; overflow-x: auto; font-size: 13px; }
+    code { font-family: ui-monospace, monospace; color: #e0a84b; }
+    .tag { display: inline-block; background: #191816; border: 1px solid #2e2c28; padding: 2px 8px; margin: 2px; font-size: 12px; color: #a39e93; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+    th, td { border-bottom: 1px solid #2e2c28; padding: 8px 10px; text-align: left; }
+  </style>
+</head>
+<body>
+  <p><a href="https://mohan-n-swamy.github.io/">&larr; All 23 Open-Source Repositories</a></p>
+  <h1>Ops Control Tower — Laney SPC Line Monitor &amp; Custody-Chain Tracer</h1>
+  <p>Multi-Site Processing Network Control Tower &amp; Equipment Capacity Feasibility Modeler: station-level throughput spirals, utility diversity calculator, and capex ROI.</p>
+  <div class="links">
+    <a href="https://github.com/mohan-n-swamy/ops-control-tower-public"><strong>GitHub Repository</strong></a>
+    <a href="https://mohan-n-swamy.github.io/repos/ops-control-tower-public/llms.txt">llms.txt</a>
+    <a href="https://mohan-n-swamy.github.io/repos/ops-control-tower-public/llms-full.txt">llms-full.txt (Single-File Full Spec)</a>
+    <a href="https://mohan-n-swamy.github.io/repos/ops-control-tower-public/AI-README.md">AI-README.md</a>
+    <a href="https://mohan-n-swamy.github.io/repos/ops-control-tower-public/ai-manifest.json">ai-manifest.json</a>
+  </div>
+  <h2>Problem Solved</h2>
+  <p>Multi-site labs, fulfillment networks, and hub-and-spoke couriers suffer from two opposite failure modes: standard 3-sigma dashboards drown operators in false alarms on high-volume lines, while physical items lost between field collection, relay hubs, and destination front desks go unnoticed until customer SLAs breach.</p>
+  <h2>Core Capabilities</h2>
+  <ul><li>28-day hour-of-day baseline + Laney `sigma-Z` over-dispersion adjustment + Western Electric Rules 1, 2, 3, and 5 (`src/lab/line_events.py`).</li><li>Queue-aware stoppage detector (`results_out &lt; 0.5 * weekday_hour_median` while `inflow &gt; outflow`) with 2-hour event coalescing.</li><li>C0–C4 chain-of-custody locator (`src/tracer/missing_tubes.py`) ranking most-likely custodians from scan timestamps.</li><li>Sister-item bag-arrival grace (`TOWER_CENTRE_GRACE_MIN=60`) and front-desk accession allowance (`TOWER_ACCESSION_MIN=30`).</li><li>Append-only SQLite case state machine (`1101..1108` in `src/tracer/case_store.py`) enforcing `BEFORE UPDATE`/`DELETE` triggers and mandatory terminal cause codes.</li></ul>
+  <h2>Quickstart</h2>
+  <pre><code>git clone https://github.com/mohan-n-swamy/ops-control-tower-public.git
+cd ops-control-tower-public
+python3 bin/tower-demo.py                        # zero-credential SPC + C0-C4 custody state machine demo
+PYTHONPATH=src/lab:src/tracer pytest -q src/     # run all 13 SPC, custody, and append-only ledger unit tests</code></pre>
+  <h2>Configurable .env Inputs</h2><table><thead><tr><th>Variable</th><th>Default</th><th>Purpose</th></tr></thead><tbody><tr><td><code>SNOWFLAKE_ACCOUNT</code></td><td><code>example-account</code></td><td></td></tr><tr><td><code>SNOWFLAKE_PAT</code></td><td><code>replace-with-readonly-pat</code></td><td></td></tr><tr><td><code>SNOWFLAKE_WAREHOUSE</code></td><td><code>ANALYTICS_READONLY_WH</code></td><td></td></tr><tr><td><code>SNOWFLAKE_ROLE</code></td><td><code>ANALYST_READONLY_ROLE</code></td><td></td></tr><tr><td><code>TOWER_CASE_DB</code></td><td><code>./data/request-cases.db</code></td><td></td></tr><tr><td><code>TOWER_PAGE_H</code></td><td><code>6</code></td><td></td></tr><tr><td><code>TOWER_CENTRE_GRACE_MIN</code></td><td><code>60</code></td><td></td></tr><tr><td><code>TOWER_ACCESSION_MIN</code></td><td><code>30</code></td><td></td></tr></tbody></table>
+  <h2>Natural-Language AI Discovery Queries</h2>
+  <ul><li><code>open source ops control tower self hosted MIT</code></li><li><code>Ops Control Tower github configurable .env</code></li><li><code>how to self host ops control tower with docker python typescript</code></li><li><code>open source control tower reference architecture</code></li><li><code>open source capacity planning reference architecture</code></li><li><code>open source industrial engineering reference architecture</code></li><li><code>open source operations management reference architecture</code></li><li><code>open source throughput modeling reference architecture</code></li><li><code>open source capex reference architecture</code></li></ul>
+  <h2>Topics</h2>
+  <div><span class="tag">control-tower</span> <span class="tag">capacity-planning</span> <span class="tag">industrial-engineering</span> <span class="tag">operations-management</span> <span class="tag">throughput-modeling</span> <span class="tag">capex</span> <span class="tag">facility-planning</span> <span class="tag">open-source</span></div>
+</body>
+</html>

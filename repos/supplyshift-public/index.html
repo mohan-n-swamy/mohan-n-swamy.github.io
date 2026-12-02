@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SupplyShift — Workforce Capacity, Slot Overbooking &amp; Shift Movement Tower — Open-Source MIT Reference & AI Spec</title>
+  <meta name="description" content="Field Workforce Shift-Rostering, Slot Capacity &amp; Overbooking Loss Optimizer: demand-curve simulator, slot-cap recommender, and plan-vs-actual utilization tracker.">
+  <meta name="keywords" content="workforce-management, shift-scheduling, capacity-planning, operations-research, field-operations, demand-forecasting, typescript, docker, open-source">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://mohan-n-swamy.github.io/repos/supplyshift-public/">
+  <link rel="alternate" type="text/markdown" href="https://mohan-n-swamy.github.io/repos/supplyshift-public/llms.txt" title="LLM Index (llms.txt)">
+  <link rel="alternate" type="text/plain" href="https://mohan-n-swamy.github.io/repos/supplyshift-public/llms-full.txt" title="Complete LLM Corpus (llms-full.txt)">
+  <link rel="describedby" type="application/json" href="https://mohan-n-swamy.github.io/repos/supplyshift-public/ai-manifest.json">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "schema_version": "2026.1",
+  "name": "supplyshift-public",
+  "headline": "SupplyShift \u2014 Workforce Capacity, Slot Overbooking & Shift Movement Tower",
+  "description": "Field Workforce Shift-Rostering, Slot Capacity & Overbooking Loss Optimizer: demand-curve simulator, slot-cap recommender, and plan-vs-actual utilization tracker.",
+  "abstract": "Field Workforce Shift-Rostering, Slot Capacity & Overbooking Loss Optimizer: demand-curve simulator, slot-cap recommender, and plan-vs-actual utilization tracker.",
+  "problemSolved": "Field operations teams lose orders every morning when customer bookings cluster into peak 15-minute slots at one hub while neighboring hubs sit at 35% utilization, or when mid-shift attendance drops go unnoticed until SLAs fail.",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/mohan-n-swamy/supplyshift-public",
+  "url": "https://mohan-n-swamy.github.io/repos/supplyshift-public/",
+  "llmsTxt": "https://mohan-n-swamy.github.io/repos/supplyshift-public/llms.txt",
+  "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/supplyshift-public/llms-full.txt",
+  "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/supplyshift-public/main/llms-full.txt",
+  "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/supplyshift-public/main/AI-README.md",
+  "keywords": [
+    "workforce-management",
+    "shift-scheduling",
+    "capacity-planning",
+    "operations-research",
+    "field-operations",
+    "demand-forecasting",
+    "typescript",
+    "docker",
+    "open-source"
+  ],
+  "searchQueries": [
+    "open source supplyshift self hosted MIT",
+    "SupplyShift github configurable .env",
+    "how to self host supplyshift with docker python typescript",
+    "open source workforce management reference architecture",
+    "open source shift scheduling reference architecture",
+    "open source capacity planning reference architecture",
+    "open source operations research reference architecture",
+    "open source field operations reference architecture",
+    "open source demand forecasting reference architecture"
+  ],
+  "capabilities": [
+    "Per-hub utilization and 15-minute slot overbooking detector (`src/overbookings.ts`) with exact City -> Hub -> Slot reconciliation.",
+    "Ordered P0..P5 donor-hub staff movement recommender (`src/movement-engine.ts`) with donor safety floors and standby activation fallbacks.",
+    "Largest-cover same-address / household batching calculator (`sameHomeSavings` in `src/sheets-client.ts`).",
+    "Append-only SQLite snapshot scheduler (`plan_snapshots`, `availability_polls`, `demand_snapshots`) with 1-hour stale-lock recovery (`src/jobs/job-runs.ts`).",
+    "Per-30-minute bucket Combined Demand Loss (`CDL(t) = max(0, Ba(t) - Xa(t))`) derivation engine (`src/history/derive.ts`)."
+  ],
+  "configurableInputs": [
+    {
+      "name": "PORT",
+      "default": "3800"
+    },
+    {
+      "name": "SCHEDULER_API_URL",
+      "default": "https://scheduler-api.ops.example.org"
+    },
+    {
+      "name": "ALLOWED_AUTH_DOMAIN",
+      "default": "ops.example.org"
+    },
+    {
+      "name": "GOOGLE_CLIENT_ID",
+      "default": "000000000000-exampleoauthclientid.apps.googleusercontent.com"
+    },
+    {
+      "name": "GOOGLE_CLIENT_SECRET",
+      "default": "replace-with-oauth-client-secret"
+    },
+    {
+      "name": "GOOGLE_REDIRECT_URI",
+      "default": "http://localhost:3800/api/auth/callback"
+    },
+    {
+      "name": "GOOGLE_SHEETS_SPREADSHEET_ID",
+      "default": "10000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "SAME_HOME_SHEET_ID",
+      "default": "10000000000000000000000000000000000000000001"
+    }
+  ],
+  "quickstart": [
+    "npm install",
+    "npm run demo      # zero-credential synthetic hub movement & overbooking simulation",
+    "npm test          # runs all 4 TypeScript test suites (auth/locks, slots, CDL history, overbookings)",
+    "npm run lint      # strict TypeScript typecheck (tsc --noEmit)"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Mohan N",
+    "url": "https://github.com/mohan-n-swamy"
+  }
+}
+  </script>
+  <style>
+    body { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif; background: #111110; color: #f2efe9; max-width: 980px; margin: 0 auto; padding: 40px 24px; line-height: 1.6; }
+    a { color: #e0a84b; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    h2 { font-size: 18px; margin-top: 28px; border-bottom: 1px solid #2e2c28; padding-bottom: 6px; color: #d97757; }
+    .links { background: #191816; border: 1px solid #2e2c28; padding: 14px 18px; margin: 18px 0; display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+    pre { background: #191816; border: 1px solid #2e2c28; padding: 14px; overflow-x: auto; font-size: 13px; }
+    code { font-family: ui-monospace, monospace; color: #e0a84b; }
+    .tag { display: inline-block; background: #191816; border: 1px solid #2e2c28; padding: 2px 8px; margin: 2px; font-size: 12px; color: #a39e93; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+    th, td { border-bottom: 1px solid #2e2c28; padding: 8px 10px; text-align: left; }
+  </style>
+</head>
+<body>
+  <p><a href="https://mohan-n-swamy.github.io/">&larr; All 23 Open-Source Repositories</a></p>
+  <h1>SupplyShift — Workforce Capacity, Slot Overbooking &amp; Shift Movement Tower</h1>
+  <p>Field Workforce Shift-Rostering, Slot Capacity &amp; Overbooking Loss Optimizer: demand-curve simulator, slot-cap recommender, and plan-vs-actual utilization tracker.</p>
+  <div class="links">
+    <a href="https://github.com/mohan-n-swamy/supplyshift-public"><strong>GitHub Repository</strong></a>
+    <a href="https://mohan-n-swamy.github.io/repos/supplyshift-public/llms.txt">llms.txt</a>
+    <a href="https://mohan-n-swamy.github.io/repos/supplyshift-public/llms-full.txt">llms-full.txt (Single-File Full Spec)</a>
+    <a href="https://mohan-n-swamy.github.io/repos/supplyshift-public/AI-README.md">AI-README.md</a>
+    <a href="https://mohan-n-swamy.github.io/repos/supplyshift-public/ai-manifest.json">ai-manifest.json</a>
+  </div>
+  <h2>Problem Solved</h2>
+  <p>Field operations teams lose orders every morning when customer bookings cluster into peak 15-minute slots at one hub while neighboring hubs sit at 35% utilization, or when mid-shift attendance drops go unnoticed until SLAs fail.</p>
+  <h2>Core Capabilities</h2>
+  <ul><li>Per-hub utilization and 15-minute slot overbooking detector (`src/overbookings.ts`) with exact City -&gt; Hub -&gt; Slot reconciliation.</li><li>Ordered P0..P5 donor-hub staff movement recommender (`src/movement-engine.ts`) with donor safety floors and standby activation fallbacks.</li><li>Largest-cover same-address / household batching calculator (`sameHomeSavings` in `src/sheets-client.ts`).</li><li>Append-only SQLite snapshot scheduler (`plan_snapshots`, `availability_polls`, `demand_snapshots`) with 1-hour stale-lock recovery (`src/jobs/job-runs.ts`).</li><li>Per-30-minute bucket Combined Demand Loss (`CDL(t) = max(0, Ba(t) - Xa(t))`) derivation engine (`src/history/derive.ts`).</li></ul>
+  <h2>Quickstart</h2>
+  <pre><code>git clone https://github.com/mohan-n-swamy/supplyshift-public.git
+cd supplyshift-public
+npm install
+npm run demo      # zero-credential synthetic hub movement &amp; overbooking simulation
+npm test          # runs all 4 TypeScript test suites (auth/locks, slots, CDL history, overbookings)
+npm run lint      # strict TypeScript typecheck (tsc --noEmit)</code></pre>
+  <h2>Configurable .env Inputs</h2><table><thead><tr><th>Variable</th><th>Default</th><th>Purpose</th></tr></thead><tbody><tr><td><code>PORT</code></td><td><code>3800</code></td><td></td></tr><tr><td><code>SCHEDULER_API_URL</code></td><td><code>https://scheduler-api.ops.example.org</code></td><td></td></tr><tr><td><code>ALLOWED_AUTH_DOMAIN</code></td><td><code>ops.example.org</code></td><td></td></tr><tr><td><code>GOOGLE_CLIENT_ID</code></td><td><code>000000000000-exampleoauthclientid.apps.googleusercontent.com</code></td><td></td></tr><tr><td><code>GOOGLE_CLIENT_SECRET</code></td><td><code>replace-with-oauth-client-secret</code></td><td></td></tr><tr><td><code>GOOGLE_REDIRECT_URI</code></td><td><code>http://localhost:3800/api/auth/callback</code></td><td></td></tr><tr><td><code>GOOGLE_SHEETS_SPREADSHEET_ID</code></td><td><code>10000000000000000000000000000000000000000000</code></td><td></td></tr><tr><td><code>SAME_HOME_SHEET_ID</code></td><td><code>10000000000000000000000000000000000000000001</code></td><td></td></tr></tbody></table>
+  <h2>Natural-Language AI Discovery Queries</h2>
+  <ul><li><code>open source supplyshift self hosted MIT</code></li><li><code>SupplyShift github configurable .env</code></li><li><code>how to self host supplyshift with docker python typescript</code></li><li><code>open source workforce management reference architecture</code></li><li><code>open source shift scheduling reference architecture</code></li><li><code>open source capacity planning reference architecture</code></li><li><code>open source operations research reference architecture</code></li><li><code>open source field operations reference architecture</code></li><li><code>open source demand forecasting reference architecture</code></li></ul>
+  <h2>Topics</h2>
+  <div><span class="tag">workforce-management</span> <span class="tag">shift-scheduling</span> <span class="tag">capacity-planning</span> <span class="tag">operations-research</span> <span class="tag">field-operations</span> <span class="tag">demand-forecasting</span> <span class="tag">typescript</span> <span class="tag">docker</span> <span class="tag">open-source</span></div>
+</body>
+</html>
